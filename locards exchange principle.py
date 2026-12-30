@@ -5,7 +5,7 @@ import time
 file = "evidence.txt"
 ts = lambda t: datetime.fromtimestamp(t).strftime("%H:%M:%S.%f")[:-3]
 
-# 1. Create file & record baseline metadata
+
 open(file, "w").write("Confidential Data\n")
 before = os.stat(file)
 print(
@@ -13,9 +13,8 @@ print(
     f" Change: {ts(before.st_ctime)}"
 )
 
-time.sleep(1.5)  # Gap to clearly show timestamp shift
+time.sleep(1.5)  
 
-# 2. Simulate contact (read + append)
 _ = open(file).read()
 open(file, "a").write("Suspect Trace\n")
 after = os.stat(file)
@@ -24,9 +23,9 @@ print(
     f" Change: {ts(after.st_ctime)}"
 )
 
-# 3. Verify Locard's trace & cleanup
+
 assert (
     before.st_mtime != after.st_mtime
-), "No trace detected!"  # Proves contact occurred
+), "No trace detected!" 
 print("\n[!] Locard's Trace Confirmed: Metadata timestamps altered.")
 os.remove(file)
